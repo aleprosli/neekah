@@ -3,6 +3,8 @@
 use App\Http\Middleware\BeginPageMetadata;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureApiProVendor;
+use App\Http\Middleware\EnsureLindungIsOpen;
+use App\Http\Middleware\EnsureLindungStaff;
 use App\Http\Middleware\EnsurePartnerKey;
 use App\Http\Middleware\EnsurePhoneNumber;
 use App\Http\Middleware\EnsureUserHasRole;
@@ -45,6 +47,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'api.locale' => SetApiLocale::class,
             'api.pro' => EnsureApiProVendor::class,
             'api.partner' => EnsurePartnerKey::class,
+            'lindung.open' => EnsureLindungIsOpen::class,
+            'lindung.staff' => EnsureLindungStaff::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

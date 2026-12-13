@@ -2,7 +2,12 @@
 
 namespace App\Models;
 
+use App\Enums\Lindung\AppointmentStatus;
+use App\Enums\Lindung\StaffRole;
 use App\Enums\UserRole;
+use App\Models\Lindung\Consultant as LindungConsultant;
+use App\Models\Lindung\Customer as LindungCustomer;
+use App\Models\Lindung\Staff as LindungStaff;
 use App\Support\Locales;
 use App\Support\PhoneNumber;
 use Database\Factories\UserFactory;
@@ -71,6 +76,48 @@ class User extends Authenticatable implements HasLocalePreference
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function lindungStaff(): HasOne
+    {
+        return $this->hasOne(LindungStaff::class);
+    }
+
+    /**
+     * This person's job in Neekah Lindung, or null when they have none.
+     *
+     * A Neekah admin is Lindung's Super Admin and gets the Admin role without
+     * a staff row. Everyone else needs one, whatever their UserRole is.
+     */
+    /** The Lindung customer records made while signed in as this account. */
+    public function lindungCustomers(): HasMany
+    {
+        return $this->hasMany(LindungCustomer::class);
+    }
+
+    public function lindungConsultant(): HasOne
+    {
+        return $this->hasOne(LindungConsultant::class);
+    }
+
+    /**
+     * This person's consultant record while their appointment is active. A
+     * pending, suspended or terminated consultant sees no leads at all.
+     */
+    public function activeLindungConsultant(): ?LindungConsultant
+    {
+        $consultant = $this->lindungConsultant;
+
+        return $consultant?->appointment_status === AppointmentStatus::Active ? $consultant : null;
+    }
+
+    public function lindungRole(): ?StaffRole
+    {
+        if ($this->isAdmin()) {
+            return StaffRole::Admin;
+        }
+
+        return $this->lindungStaff?->role;
     }
 
     public function isAdmin(): bool

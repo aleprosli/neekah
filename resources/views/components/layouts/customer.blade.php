@@ -34,6 +34,15 @@
         ]],
     ];
 
+    // Neekah Lindung customers reach their own requests, and staff their
+    // panel, from whichever side of Neekah their account belongs to.
+    if ($nav !== [] && ($lindungItems = array_values(array_filter([
+        auth()->user()->lindungCustomers()->exists() ? ['label' => __('lindung.account.nav'), 'icon' => 'shield', 'href' => route('lindung.account.index'), 'active' => App\Support\Locales::routeIs('lindung.account.*'), 'badge' => null] : null,
+        auth()->user()->lindungStaff ? ['label' => __('lindung.panel.nav.open_panel'), 'icon' => 'shield', 'href' => route('lindung.panel.dashboard'), 'active' => false, 'badge' => null] : null,
+    ])))) {
+        $nav[] = ['label' => __('lindung.name'), 'items' => $lindungItems];
+    }
+
     // The one number every couple wants to see on every page.
     $daysLeft = $wedding ? (int) today()->diffInDays($wedding->event_date, false) : null;
     $context = $wedding
