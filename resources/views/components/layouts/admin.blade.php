@@ -32,6 +32,9 @@
             $item(__('pages.sidebar_admin.muzik_kad'), 'music', 'admin.card-music.index', 'admin.card-music.*'),
             $item(__('pages.sidebar_admin.kad_nfc'), 'tag', 'admin.card-nfc.index', 'admin.card-nfc.*'),
         ]],
+        ['label' => __('lindung.name'), 'items' => [
+            $item(__('lindung.panel.nav.open_panel'), 'shield', 'lindung.panel.dashboard', 'lindung.panel.*'),
+        ]],
         ['label' => __('pages.sidebar_admin.sistem'), 'items' => [
             $item(__('pages.sidebar_admin.tetapan'), 'settings', 'admin.settings.edit', 'admin.settings.*'),
             ['label' => __('pages.sidebar_admin.log_sistem'), 'icon' => 'pulse', 'href' => route('log-viewer.index'), 'active' => App\Support\Locales::routeIs('log-viewer.*'), 'badge' => null],

@@ -19,6 +19,7 @@ use App\Http\Controllers\FeaturePageController;
 use App\Http\Controllers\InvitationAcceptanceController;
 use App\Http\Controllers\InvitationPreviewController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\Lindung as LindungArea;
 use App\Http\Controllers\NfcCardController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Payments\PaymentController as PaymentPageController;
@@ -383,6 +384,61 @@ $site = function (): void {
 
         Route::get('/vendors/{vendor}/report', [ReportVendorController::class, 'create'])->name('vendors.report.create');
         Route::post('/vendors/{vendor}/report', [ReportVendorController::class, 'store'])->name('vendors.report.store');
+    });
+
+    // Neekah Lindung: takaful education and consultation requests, a module
+    // apart from the wedding side. The public pages answer 404 until the
+    // Lindung panel switches them on (staff can open them before that). The
+    // panel is for Neekah admins and accounts with a Lindung staff role.
+    Route::prefix('lindung')->name('lindung.')->group(function (): void {
+        Route::middleware(['auth', 'lindung.staff'])->prefix('panel')->name('panel.')->group(function (): void {
+            Route::get('/', LindungArea\Panel\DashboardController::class)->name('dashboard');
+            Route::get('/lead', [LindungArea\Panel\LeadController::class, 'index'])->name('leads.index');
+            Route::get('/lead/data', [LindungArea\Panel\LeadController::class, 'data'])->name('leads.data');
+            Route::get('/lead/{lead}', [LindungArea\Panel\LeadController::class, 'show'])->name('leads.show');
+            Route::post('/lead/{lead}/tugaskan', [LindungArea\Panel\LeadWorkController::class, 'assign'])->name('leads.assign');
+            Route::post('/lead/{lead}/terima', [LindungArea\Panel\LeadWorkController::class, 'accept'])->name('leads.accept');
+            Route::post('/lead/{lead}/minta-tukar', [LindungArea\Panel\LeadWorkController::class, 'requestReassignment'])->name('leads.reassignment');
+            Route::post('/lead/{lead}/aktiviti', [LindungArea\Panel\LeadWorkController::class, 'logActivity'])->name('leads.activities.store');
+            Route::post('/lead/{lead}/status', [LindungArea\Panel\LeadWorkController::class, 'changeStatus'])->name('leads.status');
+            Route::post('/lead/{lead}/konsultasi', [LindungArea\Panel\ConsultationController::class, 'store'])->name('leads.consultations.store');
+            Route::post('/lead/{lead}/konsultasi/{consultation}', [LindungArea\Panel\ConsultationController::class, 'close'])->scopeBindings()->name('leads.consultations.close');
+            Route::post('/lead/{lead}/susulan', [LindungArea\Panel\FollowUpController::class, 'store'])->name('leads.followups.store');
+            Route::post('/lead/{lead}/susulan/{followUp}', [LindungArea\Panel\FollowUpController::class, 'complete'])->scopeBindings()->name('leads.followups.complete');
+            Route::post('/lead/{lead}/permohonan', [LindungArea\Panel\ApplicationController::class, 'store'])->name('leads.applications.store');
+            Route::post('/lead/{lead}/permohonan/{application}', [LindungArea\Panel\ApplicationController::class, 'changeStatus'])->scopeBindings()->name('leads.applications.status');
+            Route::get('/permohonan', [LindungArea\Panel\ApplicationController::class, 'index'])->name('applications.index');
+            Route::get('/permohonan/data', [LindungArea\Panel\ApplicationController::class, 'data'])->name('applications.data');
+            Route::get('/laporan', [LindungArea\Panel\ReportController::class, 'index'])->name('reports.index');
+            Route::get('/laporan/muat-turun/{type}', [LindungArea\Panel\ReportController::class, 'export'])->name('reports.export');
+            Route::get('/perunding', [LindungArea\Panel\ConsultantController::class, 'index'])->name('consultants.index');
+            Route::put('/perunding', [LindungArea\Panel\ConsultantController::class, 'store'])->name('consultants.store');
+            Route::get('/perunding/{consultant}', [LindungArea\Panel\ConsultantController::class, 'edit'])->name('consultants.edit');
+            Route::put('/perunding/{consultant}', [LindungArea\Panel\ConsultantController::class, 'update'])->name('consultants.update');
+            Route::put('/perunding/{consultant}/lesen', [LindungArea\Panel\ConsultantController::class, 'storeLicense'])->name('consultants.licenses.store');
+            Route::post('/perunding/{consultant}/lesen/{license}', [LindungArea\Panel\ConsultantController::class, 'reviewLicense'])->scopeBindings()->name('consultants.licenses.review');
+            Route::get('/kakitangan', [LindungArea\Panel\StaffController::class, 'index'])->name('staff.index');
+            Route::put('/kakitangan', [LindungArea\Panel\StaffController::class, 'store'])->name('staff.store');
+            Route::delete('/kakitangan/{staff}', [LindungArea\Panel\StaffController::class, 'destroy'])->name('staff.destroy');
+            Route::get('/log-audit', [LindungArea\Panel\AuditLogController::class, 'index'])->name('audit.index');
+            Route::get('/log-audit/data', [LindungArea\Panel\AuditLogController::class, 'data'])->name('audit.data');
+            Route::get('/tetapan', [LindungArea\Panel\SettingController::class, 'edit'])->name('settings.edit');
+            Route::put('/tetapan', [LindungArea\Panel\SettingController::class, 'update'])->name('settings.update');
+        });
+
+        Route::middleware('auth')->prefix('akaun')->name('account.')->group(function (): void {
+            Route::get('/', [LindungArea\AccountController::class, 'index'])->name('index');
+            Route::post('/pemasaran', [LindungArea\AccountController::class, 'marketing'])->name('marketing');
+        });
+
+        Route::middleware('lindung.open')->group(function (): void {
+            Route::get('/', [LindungArea\HomeController::class, 'index'])->name('index');
+            Route::get('/notis-privasi', [LindungArea\HomeController::class, 'privacy'])->name('privacy');
+            Route::get('/terima-kasih', [LindungArea\HomeController::class, 'received'])->name('received');
+            Route::post('/konsultasi', [LindungArea\LeadController::class, 'store'])->middleware('throttle:5,10')->name('leads.store');
+            // Last, so the fixed addresses above are never read as a category.
+            Route::get('/{category}', [LindungArea\HomeController::class, 'category'])->where('category', '[a-z0-9-]+')->name('categories.show');
+        });
     });
 
     Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function (): void {

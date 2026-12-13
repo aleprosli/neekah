@@ -58,6 +58,14 @@ class AppServiceProvider extends ServiceProvider
         // Only admins may read the application log.
         Gate::define('viewLogViewer', fn (?User $user) => $user?->isAdmin() ?? false);
 
+        // Neekah Lindung's own switches: a Lindung admin, or a Neekah admin.
+        Gate::define('manageLindungSettings', fn (User $user) => $user->lindungRole()?->canManageSettings() ?? false);
+
+        // Lindung reports: everything for those who assign leads, a consultant's
+        // own figures for a consultant. Only the former may download them.
+        Gate::define('viewLindungReports', fn (User $user) => ($user->lindungRole()?->canViewAllLeads() ?? false) || $user->activeLindungConsultant() !== null);
+        Gate::define('exportLindungReports', fn (User $user) => $user->lindungRole()?->canViewAllLeads() ?? false);
+
         // Partner API calls all come from the partner's server, so they are
         // counted per partner, and reviews per player as well.
         RateLimiter::for('partner', fn (Request $request): Limit => Limit::perMinute(120)->by('partner:'.$request->attributes->get('partner')));
