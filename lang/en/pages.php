@@ -195,6 +195,8 @@ return [
             'how_body' => 'Six steps from planning to the big day',
             'couples' => 'For couples',
             'vendors' => 'For vendors',
+            'families' => 'For families',
+            'lindung_body' => 'Understand takaful, talk to a consultant',
         ],
         'explore' => [
             'eyebrow' => 'Explore Neekah',

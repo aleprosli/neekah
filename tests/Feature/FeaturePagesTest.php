@@ -3,6 +3,7 @@
 use App\Models\User;
 use App\Support\BoostSettings;
 use App\Support\CameraSettings;
+use App\Support\Lindung\LindungSettings;
 use App\Support\ProSettings;
 use Database\Seeders\CategorySeeder;
 
@@ -34,6 +35,21 @@ it('lists in the About dropdown only the feature pages on sale', function () {
             __('pages.features.menu.couples'), __('pages.features.marketplace.name'), __('pages.features.kenangan.name'),
             __('pages.features.menu.vendors'), __('pages.features.pro.name'), __('pages.features.boost.name'),
         ]);
+});
+
+it('lists Neekah Lindung in the About menu only while its public pages are open', function () {
+    $this->get(route('blog.index'))
+        ->assertOk()
+        ->assertDontSee('data-about-lindung', false)
+        ->assertDontSee(route('lindung.index'));
+
+    app(LindungSettings::class)->save(['enabled' => true]);
+
+    $html = $this->get(route('features.marketplace'))->assertOk()->getContent();
+    preg_match('/<nav data-nav-region class="fixed[^"]*"[^>]*>.*?<\/nav>/s', $html, $bottomBar);
+
+    expect(substr_count($html, 'data-about-lindung'))->toBe(2)
+        ->and($bottomBar[0])->toContain(route('lindung.index'))->toContain(__('pages.features.menu.families'));
 });
 
 it('gives the phone the same menu from the bottom bar, since its header has none', function () {

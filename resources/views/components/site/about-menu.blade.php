@@ -52,4 +52,22 @@
             @endforeach
         </div>
     @endif
+
+    {{-- Neekah Lindung is a module of its own with its own landing page, not a
+         /ciri page, so it sits in a group of its own. Listed only once its
+         public pages are open, as in the footer. --}}
+    @if (app(App\Support\Lindung\LindungSettings::class)->isEnabled())
+        <div class="mt-3 flex min-w-0 flex-col gap-1 border-t border-line pt-3" data-about-lindung>
+            <p class="px-3 text-[10px] font-semibold tracking-[0.2em] text-gold-600 uppercase">{{ __('pages.features.menu.families') }}</p>
+            <a href="{{ route('lindung.index') }}" @class(['flex items-start gap-3 rounded-2xl px-3 py-2.5 text-left hover:bg-surface-muted', 'bg-surface-muted' => App\Support\Locales::routeIs('lindung.index', 'lindung.categories.show')])>
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 ring-1 ring-gold-300">
+                    <x-nav-icon name="shield" class="size-4" />
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-sm font-semibold text-ink">{{ __('lindung.name') }}</span>
+                    <span class="block text-xs font-normal text-ink-muted">{{ __('pages.features.menu.lindung_body') }}</span>
+                </span>
+            </a>
+        </div>
+    @endif
 </div>
