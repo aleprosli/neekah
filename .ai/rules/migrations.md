@@ -11,3 +11,6 @@ With no argument it returns tables from every schema the MySQL user can see, not
 Pass the database name: `Schema::getTables(DB::getDatabaseName())` on MySQL/Postgres, plain `Schema::getTables()` on SQLite, which has one schema and rejects the name. Key the result by "table.column" as well, so a duplicate can only ever be applied once.
 
 Rehearse any data migration against a real dump before it touches production; the suite runs on SQLite, where a single schema hides this entirely.
+
+## Index and foreign key names must fit MySQL's 64 characters
+Laravel generates "{table}_{columns}_index" / "_foreign"; on long tables with composite indexes this passes on SQLite (the suite) and fails on production MySQL mid-deploy (lindung_consultant_licenses, 18 Dec 2026, left a half-created table behind since MySQL DDL is not transactional). Give long indexes an explicit short name as the second argument. tests/Feature/MigrationIdentifierLengthTest.php guards this; keep it.
