@@ -195,6 +195,8 @@ return [
             'how_body' => 'Enam langkah dari rancang hingga majlis',
             'couples' => 'Untuk pengantin',
             'vendors' => 'Untuk vendor',
+            'families' => 'Untuk keluarga',
+            'lindung_body' => 'Fahami takaful, bincang dengan perunding',
         ],
         'explore' => [
             'eyebrow' => 'Terokai Neekah',

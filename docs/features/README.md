@@ -9,4 +9,4 @@ For the whole product from the user's side see `docs/FEATURES.md`; for where the
 
 | Feature | Doc | Summary | Last updated |
 | --- | --- | --- | --- |
-| About dropdown and feature pages | [about-feature-pages.md](about-feature-pages.md) | Marketplace, Kenangan, Pro and Boost each on their own `/ciri/*` page, reached from a "Tentang" dropdown (header) and sheet (phone bottom bar) | 2026-11-16 |
+| About dropdown and feature pages | [about-feature-pages.md](about-feature-pages.md) | Marketplace, Kenangan, Pro and Boost each on their own `/ciri/*` page, reached from a "Tentang" dropdown (header) and sheet (phone bottom bar), plus Neekah Lindung while it is open | 2026-12-18 |

@@ -11,13 +11,14 @@ About (`/about`) no longer explains them inline. It only links to them.
 | Area | Public site |
 | Roles | Guest, Couple, Vendor |
 | Branch | `feature/about-feature-pages` (first shipped) |
-| Last updated | 2026-11-16 |
+| Last updated | 2026-12-18 |
 
 ## How it works
 
 - **Header (md and up):** "Tentang" is a `<details data-popover>` dropdown. It shows Tentang Neekah
   and Cara Ia Berfungsi, then two groups: "Untuk pengantin" (Marketplace, Neekah Kenangan) and
-  "Untuk vendor" (Neekah Pro, Neekah Boost). The panel is anchored to the whole header pill, not
+  "Untuk vendor" (Neekah Pro, Neekah Boost). While Neekah Lindung is open, a third group
+  "Untuk keluarga" links to `/lindung` (Lindung is its own module, not a `/ciri` page). The panel is anchored to the whole header pill, not
   to the button, so it stays on screen at tablet widths.
 - **Phone (below md):** the header has no menu, so "Tentang" in the bottom bar opens the same
   menu as a sheet above the bar. The sheet also shows pills for Tentang Neekah, Cara Ia Berfungsi
@@ -102,3 +103,4 @@ No migrations. Whether a page is live comes from existing settings (Admin → Te
 ## History
 
 - 2026-11-16: First shipped. Includes the phone sheet and a fix for nav labels wrapping on tablet widths (`feature/about-feature-pages`).
+- 2026-12-18: Neekah Lindung added to the Tentang menu in an "Untuk keluarga" group (`feature/about-lindung-page`, [enhancement doc](../enhancements/2026-12-18-lindung-in-about-menu.md)).
