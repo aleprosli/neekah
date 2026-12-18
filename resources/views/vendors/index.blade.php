@@ -1,6 +1,14 @@
 <x-layouts.app :title="$activeCategory?->name ?? 'Cari Vendor'">
     <x-site.header />
-    <x-vendor-search filter-dialog="filters" :categories="$categories" :states="$states" :state-options="$stateOptions" />
+    <x-vendor-search filter-dialog="filters" :categories="$categories" :states="$states" :state-options="$stateOptions">
+        {{-- Neekah Lindung (with Putera Empire) as a thin strip above the hero,
+             first page only, so it never sits between the vendors. --}}
+        <x-slot:top>
+            @if ($vendors->onFirstPage())
+                <x-lindung.promo-strip />
+            @endif
+        </x-slot:top>
+    </x-vendor-search>
 
     <main class="relative bg-ivory">
         <x-site.florals corners="none" sprig cluster />
@@ -220,6 +228,10 @@
                     <li><x-vendor-card :vendor="$vendor" comparable :promoted="(bool) $vendor->boosted" /></li>
                 @endforeach
             </ul>
+
+            {{-- Neekah Lindung again at the end of the list, before the page
+                 links: after the vendors, so it never gets in the way. --}}
+            <x-lindung.promo-card class="mt-12" />
 
             {{ $vendors->onEachSide(1)->links() }}
         @endif
