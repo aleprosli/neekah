@@ -1,42 +1,4 @@
 {
-  "../neekah/node_modules/@tiptap/core/dist/index.js": {
-    "file": "assets/dist-BPdMn0UN.js",
-    "name": "dist",
-    "src": "../neekah/node_modules/@tiptap/core/dist/index.js",
-    "isDynamicEntry": true
-  },
-  "../neekah/node_modules/@tiptap/extension-image/dist/index.js": {
-    "file": "assets/dist-C9O8KPTy.js",
-    "name": "dist",
-    "src": "../neekah/node_modules/@tiptap/extension-image/dist/index.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "../neekah/node_modules/@tiptap/core/dist/index.js"
-    ]
-  },
-  "../neekah/node_modules/@tiptap/starter-kit/dist/index.js": {
-    "file": "assets/dist-RuWGCXMV.js",
-    "name": "dist",
-    "src": "../neekah/node_modules/@tiptap/starter-kit/dist/index.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "../neekah/node_modules/@tiptap/core/dist/index.js"
-    ]
-  },
-  "../neekah/node_modules/intl-tel-input/dist/img/flags.webp": {
-    "file": "assets/flags-DjVgN9ag.webp",
-    "src": "../neekah/node_modules/intl-tel-input/dist/img/flags.webp"
-  },
-  "../neekah/node_modules/intl-tel-input/dist/img/flags@2x.webp": {
-    "file": "assets/flags@2x-QBzdwbZ8.webp",
-    "src": "../neekah/node_modules/intl-tel-input/dist/img/flags@2x.webp"
-  },
-  "../neekah/node_modules/intl-tel-input/dist/js/utils.js": {
-    "file": "assets/utils-DjdM3n4W.js",
-    "name": "utils",
-    "src": "../neekah/node_modules/intl-tel-input/dist/js/utils.js",
-    "isDynamicEntry": true
-  },
   "_CardClosing-DxAdh8XX.js": {
     "file": "assets/CardClosing-DxAdh8XX.js",
     "name": "CardClosing",
@@ -215,7 +177,7 @@
       "resources/js/app.js"
     ],
     "dynamicImports": [
-      "../neekah/node_modules/intl-tel-input/dist/js/utils.js"
+      "node_modules/intl-tel-input/dist/js/utils.js"
     ],
     "css": [
       "assets/UiPhoneField-Dpre4D-Q.css"
@@ -687,8 +649,46 @@
       "_runtime-core.esm-bundler-Car86Ubo.js"
     ]
   },
+  "node_modules/@tiptap/core/dist/index.js": {
+    "file": "assets/dist-BPdMn0UN.js",
+    "name": "dist",
+    "src": "node_modules/@tiptap/core/dist/index.js",
+    "isDynamicEntry": true
+  },
+  "node_modules/@tiptap/extension-image/dist/index.js": {
+    "file": "assets/dist-C9O8KPTy.js",
+    "name": "dist",
+    "src": "node_modules/@tiptap/extension-image/dist/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@tiptap/core/dist/index.js"
+    ]
+  },
+  "node_modules/@tiptap/starter-kit/dist/index.js": {
+    "file": "assets/dist-RuWGCXMV.js",
+    "name": "dist",
+    "src": "node_modules/@tiptap/starter-kit/dist/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "node_modules/@tiptap/core/dist/index.js"
+    ]
+  },
+  "node_modules/intl-tel-input/dist/img/flags.webp": {
+    "file": "assets/flags-DjVgN9ag.webp",
+    "src": "node_modules/intl-tel-input/dist/img/flags.webp"
+  },
+  "node_modules/intl-tel-input/dist/img/flags@2x.webp": {
+    "file": "assets/flags@2x-QBzdwbZ8.webp",
+    "src": "node_modules/intl-tel-input/dist/img/flags@2x.webp"
+  },
+  "node_modules/intl-tel-input/dist/js/utils.js": {
+    "file": "assets/utils-DjdM3n4W.js",
+    "name": "utils",
+    "src": "node_modules/intl-tel-input/dist/js/utils.js",
+    "isDynamicEntry": true
+  },
   "resources/css/app.css": {
-    "file": "assets/app-C_XMqLmW.css",
+    "file": "assets/app-B1LApDFc.css",
     "name": "app",
     "names": [
       "app.css"
@@ -1556,9 +1556,9 @@
       "resources/js/components/ui/UiUploadProgress.vue"
     ],
     "dynamicImports": [
-      "../neekah/node_modules/@tiptap/core/dist/index.js",
-      "../neekah/node_modules/@tiptap/extension-image/dist/index.js",
-      "../neekah/node_modules/@tiptap/starter-kit/dist/index.js"
+      "node_modules/@tiptap/core/dist/index.js",
+      "node_modules/@tiptap/extension-image/dist/index.js",
+      "node_modules/@tiptap/starter-kit/dist/index.js"
     ]
   },
   "resources/js/components/ui/UiTextarea.vue": {
