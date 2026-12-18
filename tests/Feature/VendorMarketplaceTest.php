@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\Vendor;
 use App\Models\Wedding;
 use App\Support\ContactSettings;
+use App\Support\Lindung\LindungSettings;
 use Database\Seeders\CategorySeeder;
 
 beforeEach(function () {
@@ -402,4 +403,20 @@ it('lists the extra categories and the whole service area on the public profile'
         ->assertSee('Kawasan perkhidmatan')
         ->assertSee($this->catering->name)
         ->assertSeeInOrder(['Kawasan perkhidmatan', 'Johor', 'Melaka']);
+});
+
+it('shows the Neekah Lindung banner on the first page only while Lindung is open', function () {
+    Vendor::factory()->count(13)->for($this->photography)->create();
+
+    $this->get('/')->assertOk()->assertDontSee('data-lindung-banner', false);
+
+    app(LindungSettings::class)->save(['enabled' => true]);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('data-lindung-banner="marketplace"', false)
+        ->assertSee('img/logo/neekah-x-putera-empire-on-dark.svg', false)
+        ->assertSee(e(route('lindung.index', ['utm_source' => 'neekah', 'utm_medium' => 'banner', 'utm_campaign' => 'putera-empire', 'utm_content' => 'marketplace'])), false);
+
+    $this->get('/?page=2')->assertOk()->assertDontSee('data-lindung-banner', false);
 });

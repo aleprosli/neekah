@@ -215,6 +215,12 @@
                 </section>
             @endif
 
+            {{-- Neekah Lindung (with Putera Empire), first page only so paging
+                 through vendors does not meet it again and again. --}}
+            @if ($vendors->onFirstPage())
+                <x-lindung.marketplace-banner class="mb-10" />
+            @endif
+
             <ul class="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                 @foreach ($vendors as $vendor)
                     <li><x-vendor-card :vendor="$vendor" comparable :promoted="(bool) $vendor->boosted" /></li>

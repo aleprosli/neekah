@@ -23,6 +23,14 @@ return [
         'agency' => 'Consultants appointed by :agency',
     ],
 
+    // The banner on the marketplace (/) that sends couples to Lindung.
+    // Headline and body reuse the approved hero and menu wording.
+    'promo' => [
+        'eyebrow' => 'For newlyweds & young families',
+        'cta' => 'Find out more',
+        'logo_alt' => 'Neekah × Putera Empire',
+    ],
+
     'categories' => [
         'eyebrow' => 'Protection categories',
         'title' => 'What would you like to understand?',
