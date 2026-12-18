@@ -4,7 +4,7 @@ Before planning or editing, find the row whose globs match the file's path and r
 
 | Applies to | Rule file |
 | --- | --- |
-| app/Actions/SeedWeddingChecklist.php, app/Actions/StoreOptimizedImage.php, app/Actions/ImportVendorIcal.php, app/Actions/ActivateCameraAlbum.php, app/Actions/PurgeCameraAlbum.php | .ai/rules/actions.md |
+| app/Actions/SeedWeddingChecklist.php, app/Actions/StoreOptimizedImage.php, app/Actions/ImportVendorIcal.php, app/Actions/ActivateCameraAlbum.php, app/Actions/PurgeCameraAlbum.php, app/Actions/SettlePayment.php | .ai/rules/actions.md |
 | app/Http/Controllers/Admin/**, app/Http/Controllers/Admin/SettingController.php | .ai/rules/admin.md |
 | app/Http/Controllers/Api/** | .ai/rules/api.md |
 | app/** | .ai/rules/app.md |
@@ -20,6 +20,7 @@ Before planning or editing, find the row whose globs match the file's path and r
 | app/Http/Controllers/Customer/**, app/Http/Controllers/Customer/WeddingTaskController.php, app/Http/Controllers/Customer/WeddingTimelineController.php | .ai/rules/customer.md |
 | app/Enums/UserSegment.php, app/Enums/VendorFeature.php | .ai/rules/enums.md |
 | resources/views/errors/** | .ai/rules/errors.md |
+| resources/views/features/** | .ai/rules/features.md |
 | ** | .ai/rules/general.md |
 | app/Support/Herepay/**, app/Support/Payments/**, app/Actions/SettlePayment.php, app/Actions/StartPayment.php, app/Actions/RequeryPayment.php, app/Http/Controllers/Payments/**, app/Models/Payment.php, app/Models/PaymentEvent.php | .ai/rules/herepay.md |
 | app/Jobs/**, app/Jobs/ProcessCameraMedia.php | .ai/rules/jobs.md |
