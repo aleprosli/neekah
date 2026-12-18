@@ -25,6 +25,8 @@ modelled on how HereSell and Herepay run `#OpenPR`.
 | File | Change |
 | --- | --- |
 | `.claude/skills/neekah-pr/SKILL.md` | New skill: preconditions, merge `origin/main` + conflict table per path, production build with manifest check, push, PR creation, pre-merge checks and `gh pr merge --merge` |
+| `.gitignore` | Ignores `/.claude/worktrees/`: Tailwind v4 was scanning the agent worktrees (other branches' views) and shipping their classes in the production CSS |
+| `public/build` | Rebuilt without the worktree classes |
 | `CLAUDE.md`, `AGENTS.md` | `#OpenPR` section now covers `#MergePROD` and points at the skill; build is always run |
 
 ## Rules
@@ -39,8 +41,11 @@ modelled on how HereSell and Herepay run `#OpenPR`.
 None. Tooling only.
 
 ## Verification
-Ran the manifest check command from the skill against the current `public/build` (`manifest OK`).
-The full `#OpenPR` / `#MergePROD` flow has not been run yet.
+Shipped through the skill's own `#MergePROD` flow. `npm run build` passed and printed `manifest OK`.
+Before the `.gitignore` fix the build added worktree-only classes such as `-skew-x-12`
+(found only in `.claude/worktrees/*/resources/views/customer/dashboard.blade.php`). After the fix the
+CSS differs from main's only by a few classes from compiled views in `storage/framework/views`,
+which `resources/css/app.css` sources on purpose.
 
 ## Watch out
 Once PR #23 (auto-deploy on push to `main`) merges, `#MergePROD` deploys to production by

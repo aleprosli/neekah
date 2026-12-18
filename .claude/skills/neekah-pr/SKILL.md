@@ -95,6 +95,9 @@ git status --porcelain public/build
 - The build must exit 0 and the manifest check must print `manifest OK`. A build failure is a
   blocker: fix it if it comes from this branch or the merge, otherwise stop and report.
 - `git add -A` also stages the deleted old hashed files; that is intended.
+- Tailwind v4 scans every file git does not ignore. `/.claude/worktrees/` (agent worktrees, other
+  branches' copies of the views) must stay in `.gitignore`, or their classes leak into the
+  production CSS. If the CSS changes on a branch that touched no view, find out why before committing.
 - If `public/build` changed, commit it (`Rebuild assets`) or fold it into the merge commit.
   The tree must end with no uncommitted change under `public/build`.
 
