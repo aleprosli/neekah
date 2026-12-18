@@ -21,7 +21,7 @@ return new class extends Migration
             $table->timestamp('verified_at')->nullable();
             $table->timestamps();
 
-            $table->index(['consultant_id', 'verification_status']);
+            $table->index(['consultant_id', 'verification_status'], 'lindung_licenses_consultant_status_index');
         });
     }
 
