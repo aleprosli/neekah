@@ -186,15 +186,17 @@ Both tokens run the skill `neekah-pr` (`.claude/skills/neekah-pr/SKILL.md`), whi
 procedure: it merges the latest `origin/main` into the branch, settles conflicts, always runs
 `npm run build` and commits `public/build`, pushes, and opens the pull request. `#MergePROD`
 also merges that pull request into `main` (merge commit, branch kept) after checking it is
-mergeable, its checks pass and the built head is what merges. Neither token authorizes
-deploying; that stays a separate request.
+mergeable, its checks pass and the built head is what merges. Every push to `main` deploys
+to production by itself (`.github/workflows/deploy.yml`), so `#MergePROD` is also a deploy: the
+skill watches that Actions run and reports it. `#OpenPR` never merges and never deploys.
 
 When the user includes the exact token `#OpenPR`, open a pull request from the current working
 branch into `main`. The token is explicit authorization to commit the branch's own work, push the
 branch and create the pull request without asking a second time. It does NOT authorize merging
-(only `#MergePROD` does) or deploying: `main` is what production runs (deployed with `ssh ubuntu@43.159.61.13
-'~/bin/deploy-neekah'`, and automatically on every push to `main` once the auto-deploy workflow
-in PR #23 is merged), so merging needs `#MergePROD` and deploying stays a separate request.
+(only `#MergePROD` does) or deploying: `main` is what production runs. GitHub Actions deploys
+every push to `main` automatically (`.github/workflows/deploy.yml`, through a forced-command SSH
+key that can only run `~/bin/deploy-neekah`); `ssh ubuntu@43.159.61.13 '~/bin/deploy-neekah'`
+remains the manual fallback. Never push to `main` directly: it goes live.
 
 Before creating the pull request:
 
