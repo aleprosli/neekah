@@ -14,7 +14,12 @@
         aria-label="{{ __('lindung.promo.logo_alt') }}: {{ __('lindung.hero.title') }}"
         {{ $attributes->class(['group inline-flex max-w-full items-center gap-3 rounded-full border border-gold-300/50 bg-linear-to-r from-brand-900 via-brand-800 to-ink py-1.5 pr-1.5 pl-4 text-left shadow-md shadow-brand-900/15 transition hover:border-gold-300 hover:shadow-lg sm:gap-4']) }}
     >
-        <img src="{{ asset('img/logo/neekah-x-putera-empire-on-dark.svg') }}" alt="" width="898" height="120" class="h-6 w-auto min-w-0 shrink sm:h-7" decoding="async">
+        {{-- Below lg the headline sits under the logo, so a phone still reads
+             what the strip is about; from lg it runs beside it. --}}
+        <span class="flex min-w-0 flex-col items-start gap-1 py-0.5 lg:py-0">
+            <img src="{{ asset('img/logo/neekah-x-putera-empire-on-dark.svg') }}" alt="" width="898" height="120" class="h-5 w-auto max-w-full sm:h-6 lg:h-7" decoding="async">
+            <span class="text-[11px] leading-tight font-medium text-pretty text-white/85 sm:text-xs lg:hidden">{{ __('lindung.hero.title') }}</span>
+        </span>
 
         <span class="hidden h-5 w-px shrink-0 bg-gold-300/40 lg:block" aria-hidden="true"></span>
         <span class="hidden truncate text-sm font-medium text-white/90 lg:block">{{ __('lindung.hero.title') }}</span>

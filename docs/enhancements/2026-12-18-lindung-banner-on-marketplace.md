@@ -24,7 +24,7 @@ boleh buat logo Neekah X Putera Empire juga, dan bila tekan banner tu, redirect 
 ## Changes
 | File | Change |
 | --- | --- |
-| `resources/views/components/lindung/marketplace-banner.blade.php` | New `x-lindung.marketplace-banner`: a deep maroon pill (Putera Empire's gold reads on it) with the logo, the headline (from `lg` up) and a gold "Ketahui lebih lanjut" button (an arrow alone on a phone). The whole pill is the link. Renders nothing while `LindungSettings::isEnabled()` is false. `placement` prop becomes `utm_content`, so the same banner can go elsewhere |
+| `resources/views/components/lindung/marketplace-banner.blade.php` | New `x-lindung.marketplace-banner`: a deep maroon pill (Putera Empire's gold reads on it) with the logo, the headline (beside the logo from `lg` up, under it below that) and a gold "Ketahui lebih lanjut" button (an arrow alone on a phone). The whole pill is the link. Renders nothing while `LindungSettings::isEnabled()` is false. `placement` prop becomes `utm_content`, so the same banner can go elsewhere |
 | `resources/views/vendors/index.blade.php` | Strip passed into the hero's `top` slot when `$vendors->onFirstPage()` |
 | `resources/views/components/vendor-search.blade.php` | Optional `top` slot above the hero heading |
 | `public/img/logo/neekah-x-putera-empire.svg`, `neekah-x-putera-empire-on-dark.svg` | The lockup: Neekah mark and wordmark (outlined from Instrument Sans, so it needs no font), a gold ×, then Putera Empire's own logo from puteraempire.com (`images/brand/pe-logo.png`): its crowned PE shield and its PUTERA EMPIRE lettering side by side. Their PNG is embedded once and shown through two windows, nothing of theirs is redrawn. The banner uses the on-dark version |
@@ -48,9 +48,9 @@ Nothing shows in production until Lindung is switched on there.
 ## Verification
 - `VendorMarketplaceTest`, `FeaturePagesTest`, `LindungPublicPagesTest`: 49 passed.
 - Local MySQL: ran the 17 pending Lindung migrations, seeded the Lindung categories, switched
-  Lindung on, served with `php artisan serve` and screenshotted `/` in headless Chrome at 1440px
-  900px and 500px wide: the strip sits under the header above the heading, with the headline
-  from 1024px up and an arrow-only button on a phone. Its link answers 200 on `/lindung`.
+  Lindung on, served with `php artisan serve` and screenshotted `/` in headless Chrome at 1440px,
+  900px and 500px wide: the strip sits under the header above the heading; the headline runs
+  beside the logo at 1440px and under it at 900px and 500px, with an arrow-only button on a phone. Its link answers 200 on `/lindung`.
 
 ## Watch out
 - The Putera Empire half is their raster logo. If they send a vector (SVG/AI) or a horizontal
