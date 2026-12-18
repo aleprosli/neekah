@@ -11,7 +11,7 @@ Adapted from HereSell's `open-pr` skill and Herepay's `#OpenPR` workflow, for
 | Token | Authorizes | Never authorizes |
 | --- | --- | --- |
 | `#OpenPR` | Commit the branch's own work, merge `origin/main` into it, resolve conflicts, build, push the branch, open the PR | Merging, deploying |
-| `#MergePROD` | Everything `#OpenPR` does, then merge the PR into `main` | Deploying (`ssh ubuntu@43.159.61.13 '~/bin/deploy-neekah'`), unless the user asks for it in the same message |
+| `#MergePROD` | Everything `#OpenPR` does, then merge the PR into `main`, which GitHub Actions deploys to production on its own | A manual `ssh ubuntu@43.159.61.13 '~/bin/deploy-neekah'` (only if the Actions run fails and the user asks) |
 
 A quoted example, or a request to copy, install, explain or update this workflow, is not an
 invocation. `#MergePROD 27` (a PR number) or `#MergePROD feature/x` (a branch) targets that PR
@@ -168,7 +168,7 @@ attribution. Afterwards:
 2. `git fetch origin`; `git switch main && git pull --ff-only` when the working tree allows it
    (unrelated untracked files are fine); otherwise stay on the branch and say so.
 3. Deploy:
-   - If `origin/main` has a deploy workflow in `.github/workflows/` (auto-deploy, PR #23), the
+   - If `origin/main` has a deploy workflow in `.github/workflows/` (`deploy.yml`, live since 18 Dec 2026), the
      merge already started a deploy: `gh run list --branch main --limit 3`, watch it with
      `gh run watch <id>` and report the outcome.
    - Otherwise the merge did **not** reach production. Do not deploy unless the user asked

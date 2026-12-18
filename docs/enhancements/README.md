@@ -7,5 +7,6 @@ Newest first.
 
 | Date | Doc | Summary | Branch |
 | --- | --- | --- | --- |
+| 2026-12-18 | [Every push to main deploys neekah.my automatically](2026-12-18-auto-deploy-on-push-to-main.md) | GitHub Actions runs `~/bin/deploy-neekah` over a forced-command SSH key on every push to `main` | `ci/auto-deploy` |
 | 2026-12-18 | [#OpenPR syncs main and builds; #MergePROD merges into main](2026-12-18-openpr-mergeprod-skill.md) | New `neekah-pr` skill: pull latest main, settle conflicts, always build, open or merge the PR | `enhancement/openpr-mergeprod-skill` |
 | 2026-11-24 | [Admin Telegram chat hears about every payment](2026-11-24-telegram-payment-alerts.md) | Paid Kenangan, Pro, boost and booking payments post to the admin Telegram chat | `feature/telegram-payment-alerts` |
