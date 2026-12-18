@@ -23,9 +23,10 @@ return [
         'agency' => 'Perunding dilantik oleh :agency',
     ],
 
-    // The strip above the marketplace (/) hero that sends couples to Lindung.
-    // Its headline reuses the approved hero wording.
+    // The strip above the marketplace (/) hero and the card under its vendor
+    // grid, both sending couples to Lindung. Headlines reuse approved wording.
     'promo' => [
+        'eyebrow' => 'Untuk pasangan & keluarga baharu',
         'cta' => 'Ketahui lebih lanjut',
         'logo_alt' => 'Neekah × Putera Empire',
     ],

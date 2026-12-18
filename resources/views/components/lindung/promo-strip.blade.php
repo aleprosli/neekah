@@ -1,8 +1,9 @@
 @props(['placement' => 'marketplace'])
 
 {{-- A thin strip that sends visitors from a wedding page to Neekah Lindung,
-     with the Neekah × Putera Empire lockup. It sits above a page's hero, not
-     between results, so it never breaks the scroll through vendors. Shown
+     with the Neekah × Putera Empire lockup, above the marketplace hero. Never
+     between results, so it never breaks the scroll through vendors. The
+     footer keeps a plain text link instead. The full card is x-lindung.promo-card. Shown
      only while Lindung's public pages are open, like the menu and footer
      links. The UTM tags land in LeadAttribution, so a lead it brings shows
      where it came from. The headline reuses approved Lindung wording: no new

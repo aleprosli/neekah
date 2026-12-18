@@ -405,7 +405,7 @@ it('lists the extra categories and the whole service area on the public profile'
         ->assertSeeInOrder(['Kawasan perkhidmatan', 'Johor', 'Melaka']);
 });
 
-it('shows the Neekah Lindung strip above the hero on the first page only while Lindung is open', function () {
+it('shows Neekah Lindung above the hero and under the vendors while Lindung is open', function () {
     Vendor::factory()->count(13)->for($this->photography)->create();
 
     $this->get('/')->assertOk()->assertDontSee('data-lindung-banner', false);
@@ -414,9 +414,19 @@ it('shows the Neekah Lindung strip above the hero on the first page only while L
 
     $this->get('/')
         ->assertOk()
-        ->assertSeeInOrder(['data-lindung-banner="marketplace"', __('marketplace.heading')], false)
+        ->assertSeeInOrder([
+            'data-lindung-banner="marketplace"',
+            __('marketplace.heading'),
+            'data-lindung-banner="marketplace-bottom"',
+            'page=2',
+        ], false)
         ->assertSee('img/logo/neekah-x-putera-empire-on-dark.svg', false)
         ->assertSee(e(route('lindung.index', ['utm_source' => 'neekah', 'utm_medium' => 'banner', 'utm_campaign' => 'putera-empire', 'utm_content' => 'marketplace'])), false);
 
-    $this->get('/?page=2')->assertOk()->assertDontSee('data-lindung-banner', false);
+    // The strip above the hero is for the first page; the card at the end
+    // of the list stays on every page.
+    $this->get('/?page=2')
+        ->assertOk()
+        ->assertDontSee('data-lindung-banner="marketplace"', false)
+        ->assertSee('data-lindung-banner="marketplace-bottom"', false);
 });
