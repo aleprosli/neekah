@@ -23,6 +23,8 @@ should not have to SSH in to deploy after a merge.
 | File | Change |
 | --- | --- |
 | `.github/workflows/deploy.yml` | On push to `main` (and `workflow_dispatch`), SSHes to the server with a deploy key and a pinned host key. One deploy at a time (`concurrency: deploy-production`, no cancelling) |
+| `resources/css/app.css` | `@source not` for `docs/`, `.ai/`, `.claude/` and root `*.md`: Tailwind was shipping classes that only appear in notes (`-skew-x-12` from a change doc, `text-gray-900` and others from the Tailwind skill). Checked that none of the six dropped classes is used in `resources/`, `app/`, `lang/`, `config/`, `routes/` or compiled views |
+| `public/build` | Rebuilt |
 | `CLAUDE.md`, `AGENTS.md`, `.claude/skills/neekah-pr/SKILL.md` | Say that a push to `main` goes live, and that the manual SSH deploy is only the fallback |
 
 ## Server and GitHub setup (done 18 Dec 2026, outside the repo)

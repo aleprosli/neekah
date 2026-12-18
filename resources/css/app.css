@@ -2,6 +2,13 @@
 
 @source '../../storage/framework/views/*.php';
 
+/* Tailwind scans every file git does not ignore. Notes are not markup: a class
+   named in a doc or rule would otherwise ship in the production CSS. */
+@source not '../../docs';
+@source not '../../.ai';
+@source not '../../.claude';
+@source not '../../*.md';
+
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';

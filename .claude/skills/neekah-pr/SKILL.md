@@ -97,7 +97,9 @@ git status --porcelain public/build
 - `git add -A` also stages the deleted old hashed files; that is intended.
 - Tailwind v4 scans every file git does not ignore. `/.claude/worktrees/` (agent worktrees, other
   branches' copies of the views) must stay in `.gitignore`, or their classes leak into the
-  production CSS. If the CSS changes on a branch that touched no view, find out why before committing.
+  production CSS. `resources/css/app.css` also excludes `docs/`, `.ai/`, `.claude/` and root `*.md`
+  with `@source not`, for the same reason. If the CSS changes on a branch that touched no view,
+  find out why before committing.
 - If `public/build` changed, commit it (`Rebuild assets`) or fold it into the merge commit.
   The tree must end with no uncommitted change under `public/build`.
 
