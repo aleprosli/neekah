@@ -180,14 +180,21 @@ in that folder's `README.md`. Read the related doc before changing an area. Foll
 `.claude/skills/neekah-change-docs/SKILL.md` (skill `neekah-change-docs`) for folder choice, file
 naming and templates. A branch without its doc is not ready for `#OpenPR`.
 
-## `#OpenPR`
+## `#OpenPR` and `#MergePROD`
+
+Both tokens run the skill `neekah-pr` (`.claude/skills/neekah-pr/SKILL.md`), which is the full
+procedure: it merges the latest `origin/main` into the branch, settles conflicts, always runs
+`npm run build` and commits `public/build`, pushes, and opens the pull request. `#MergePROD`
+also merges that pull request into `main` (merge commit, branch kept) after checking it is
+mergeable, its checks pass and the built head is what merges. Neither token authorizes
+deploying; that stays a separate request.
 
 When the user includes the exact token `#OpenPR`, open a pull request from the current working
 branch into `main`. The token is explicit authorization to commit the branch's own work, push the
 branch and create the pull request without asking a second time. It does NOT authorize merging
-or deploying: `main` is what production runs (deployed with `ssh ubuntu@43.159.61.13
+(only `#MergePROD` does) or deploying: `main` is what production runs (deployed with `ssh ubuntu@43.159.61.13
 '~/bin/deploy-neekah'`, and automatically on every push to `main` once the auto-deploy workflow
-in PR #23 is merged), so merging and deploying stay separate requests from the user.
+in PR #23 is merged), so merging needs `#MergePROD` and deploying stays a separate request.
 
 Before creating the pull request:
 
@@ -195,8 +202,8 @@ Before creating the pull request:
    has changes to propose. Fetch remote refs and inspect the commits and the full diff between
    `origin/main` and `HEAD`.
 2. Make sure the change doc exists (see Change docs). If it is missing, write it first.
-3. Run `vendor/bin/pint --dirty --format agent`, and `npm run build` when Blade/Vue/CSS changed
-   (`public/build` is committed and is what production serves). Commit the build output with the change.
+3. Run `vendor/bin/pint --dirty --format agent`, and always `npm run build` after merging
+   `origin/main` in (`public/build` is committed and is what production serves). Commit the build output with the change.
 4. Commit only the files that belong to this change. Leave unrelated local edits (for example
    `.claude/worktrees/`) uncommitted, and say plainly that they were left out.
 5. Check whether an open pull request already exists for the same head branch and base. Never
