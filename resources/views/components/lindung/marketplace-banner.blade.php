@@ -18,7 +18,7 @@
              what the strip is about; from lg it runs beside it. --}}
         <span class="flex min-w-0 flex-1 flex-col items-center gap-1 py-0.5 text-center lg:flex-none lg:py-0">
             <img src="{{ asset('img/logo/neekah-x-putera-empire-on-dark.svg') }}" alt="" width="898" height="120" class="h-5 w-auto max-w-full sm:h-6 lg:h-7" decoding="async">
-            <span class="text-[11px] leading-tight font-medium text-pretty text-white/85 sm:text-xs lg:hidden">{{ __('lindung.hero.title') }}</span>
+            <span class="text-[10px] leading-tight font-medium text-pretty text-white/85 sm:text-xs lg:hidden">{{ __('lindung.hero.title') }}</span>
         </span>
 
         <span class="hidden h-5 w-px shrink-0 bg-gold-300/40 lg:block" aria-hidden="true"></span>
