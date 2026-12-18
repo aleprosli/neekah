@@ -1,4 +1,4 @@
-# Neekah Lindung banner on the vendor listing, with a Neekah × Putera Empire logo
+# Neekah Lindung strip above the vendor listing, with a Neekah × Putera Empire logo
 
 | | |
 | --- | --- |
@@ -16,7 +16,7 @@ boleh buat logo Neekah X Putera Empire juga, dan bila tekan banner tu, redirect 
 ## Before → After
 | | Before | After |
 | --- | --- | --- |
-| Vendor listing `/` (and `/en`) | Category tiles, filters, Pilihan Elite, vendor grid | Same, plus a full-width Lindung banner between Pilihan Elite and the grid, first page only |
+| Vendor listing `/` (and `/en`) | Header, hero ("Cari vendor majlis anda"), categories, filters, grid | Same, plus a thin Lindung pill-shaped strip right under the header, above the hero heading, first page only |
 | Click on the banner | n/a | Opens `/lindung` with `utm_source=neekah`, `utm_medium=banner`, `utm_campaign=putera-empire`, `utm_content=marketplace` |
 | Lindung switched off | n/a | No banner, like the menu and footer links |
 | Logo | Neekah logos only | `public/img/logo/neekah-x-putera-empire.svg` (for light backgrounds) and `-on-dark.svg` (for dark) |
@@ -24,18 +24,20 @@ boleh buat logo Neekah X Putera Empire juga, dan bila tekan banner tu, redirect 
 ## Changes
 | File | Change |
 | --- | --- |
-| `resources/views/components/lindung/marketplace-banner.blade.php` | New `x-lindung.marketplace-banner`: a deep maroon card (Putera Empire's gold reads on it) with the logo, eyebrow, headline, one line, "Ketahui lebih lanjut" button. The whole card is the link. Renders nothing while `LindungSettings::isEnabled()` is false. `placement` prop becomes `utm_content`, so the same banner can go elsewhere |
-| `resources/views/vendors/index.blade.php` | Banner above the vendor grid when `$vendors->onFirstPage()` |
+| `resources/views/components/lindung/marketplace-banner.blade.php` | New `x-lindung.marketplace-banner`: a deep maroon pill (Putera Empire's gold reads on it) with the logo, the headline (from `lg` up) and a gold "Ketahui lebih lanjut" button (an arrow alone on a phone). The whole pill is the link. Renders nothing while `LindungSettings::isEnabled()` is false. `placement` prop becomes `utm_content`, so the same banner can go elsewhere |
+| `resources/views/vendors/index.blade.php` | Strip passed into the hero's `top` slot when `$vendors->onFirstPage()` |
+| `resources/views/components/vendor-search.blade.php` | Optional `top` slot above the hero heading |
 | `public/img/logo/neekah-x-putera-empire.svg`, `neekah-x-putera-empire-on-dark.svg` | The lockup: Neekah mark and wordmark (outlined from Instrument Sans, so it needs no font), a gold ×, then Putera Empire's own logo from puteraempire.com (`images/brand/pe-logo.png`): its crowned PE shield and its PUTERA EMPIRE lettering side by side. Their PNG is embedded once and shown through two windows, nothing of theirs is redrawn. The banner uses the on-dark version |
-| `lang/{ms,en}/lindung.php` | `lindung.promo.eyebrow`, `.cta`, `.logo_alt` |
-| `tests/Feature/VendorMarketplaceTest.php` | Banner hidden while Lindung is closed, shown with the logo and the tagged link once open, absent on page 2 |
+| `lang/{ms,en}/lindung.php` | `lindung.promo.cta`, `.logo_alt` |
+| `tests/Feature/VendorMarketplaceTest.php` | Strip hidden while Lindung is closed, shown above the heading with the logo and the tagged link once open, absent on page 2 |
 
 ## Rules
-- The headline and the line under it reuse approved wording (`lindung.hero.title`,
-  `pages.features.menu.lindung_body`). The new copy (eyebrow, button) makes no takaful claim.
+- The headline reuses approved wording (`lindung.hero.title`). The only new copy is the button,
+  which makes no takaful claim.
 - Shown only while Lindung's public pages are open (Lindung panel → Tetapan), the same switch as
   the Tentang menu and the footer.
-- First page of the listing only, so paging through vendors does not show it again and again.
+- Above the hero, never between results: a first version sat between the filters and the grid
+  and the owner found it got in the way of scrolling through vendors. First page only.
 - The UTM tags are picked up by `LeadAttribution` on the first Lindung page, so a lead that came
   from the banner shows its source in the Lindung panel.
 
@@ -47,8 +49,8 @@ Nothing shows in production until Lindung is switched on there.
 - `VendorMarketplaceTest`, `FeaturePagesTest`, `LindungPublicPagesTest`: 49 passed.
 - Local MySQL: ran the 17 pending Lindung migrations, seeded the Lindung categories, switched
   Lindung on, served with `php artisan serve` and screenshotted `/` in headless Chrome at 1440px
-  and 500px wide: the banner sits between the filters and the grid, and its link
-  answers 200 on `/lindung`.
+  900px and 500px wide: the strip sits under the header above the heading, with the headline
+  from 1024px up and an arrow-only button on a phone. Its link answers 200 on `/lindung`.
 
 ## Watch out
 - The Putera Empire half is their raster logo. If they send a vector (SVG/AI) or a horizontal

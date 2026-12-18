@@ -1,31 +1,27 @@
 @props(['placement' => 'marketplace'])
 
-{{-- A banner that sends visitors from a wedding page to Neekah Lindung, with
-     the Neekah × Putera Empire lockup. Shown only while Lindung's public
-     pages are open, like the menu and footer links. The UTM tags land in
-     LeadAttribution, so a lead it brings shows where it came from.
-     Headline and body reuse approved Lindung wording: no new takaful claim. --}}
+{{-- A thin strip that sends visitors from a wedding page to Neekah Lindung,
+     with the Neekah × Putera Empire lockup. It sits above a page's hero, not
+     between results, so it never breaks the scroll through vendors. Shown
+     only while Lindung's public pages are open, like the menu and footer
+     links. The UTM tags land in LeadAttribution, so a lead it brings shows
+     where it came from. The headline reuses approved Lindung wording: no new
+     takaful claim. --}}
 @if (app(App\Support\Lindung\LindungSettings::class)->isEnabled())
     <a
         href="{{ route('lindung.index', ['utm_source' => 'neekah', 'utm_medium' => 'banner', 'utm_campaign' => 'putera-empire', 'utm_content' => $placement]) }}"
         data-lindung-banner="{{ $placement }}"
-        {{ $attributes->class(['group relative flex flex-col gap-4 overflow-hidden rounded-3xl border border-gold-300/50 bg-linear-to-br from-brand-900 via-brand-800 to-ink p-5 text-surface transition hover:border-gold-300 hover:shadow-lg hover:shadow-brand-900/30 sm:flex-row sm:items-center sm:gap-7 sm:px-7 sm:py-6']) }}
+        aria-label="{{ __('lindung.promo.logo_alt') }}: {{ __('lindung.hero.title') }}"
+        {{ $attributes->class(['group inline-flex max-w-full items-center gap-3 rounded-full border border-gold-300/50 bg-linear-to-r from-brand-900 via-brand-800 to-ink py-1.5 pr-1.5 pl-4 text-left shadow-md shadow-brand-900/15 transition hover:border-gold-300 hover:shadow-lg sm:gap-4']) }}
     >
-        <img src="{{ asset('img/decor/botanical-corner.svg') }}" alt="" class="pointer-events-none absolute -top-20 -right-24 w-72 scale-x-[-1] opacity-10" decoding="async">
+        <img src="{{ asset('img/logo/neekah-x-putera-empire-on-dark.svg') }}" alt="" width="898" height="120" class="h-6 w-auto min-w-0 shrink sm:h-7" decoding="async">
 
-        <img src="{{ asset('img/logo/neekah-x-putera-empire-on-dark.svg') }}" alt="{{ __('lindung.promo.logo_alt') }}" width="898" height="120" class="relative h-10 w-auto max-w-full shrink-0 self-start sm:h-12 sm:self-center" decoding="async">
+        <span class="hidden h-5 w-px shrink-0 bg-gold-300/40 lg:block" aria-hidden="true"></span>
+        <span class="hidden truncate text-sm font-medium text-white/90 lg:block">{{ __('lindung.hero.title') }}</span>
 
-        <span class="relative hidden h-14 w-px shrink-0 bg-gold-300/40 sm:block" aria-hidden="true"></span>
-
-        <span class="relative min-w-0 flex-1">
-            <span class="block text-[11px] font-semibold tracking-[0.25em] text-gold-300 uppercase">{{ __('lindung.promo.eyebrow') }}</span>
-            <span class="mt-1 block font-display text-lg leading-snug font-semibold text-white text-balance sm:text-xl">{{ __('lindung.hero.title') }}</span>
-            <span class="mt-0.5 block text-sm text-surface/75">{{ __('pages.features.menu.lindung_body') }}</span>
-        </span>
-
-        <span class="relative inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-gold-400 px-5 py-2.5 text-sm font-semibold text-brand-900 transition group-hover:bg-gold-300 sm:self-center">
-            {{ __('lindung.promo.cta') }}
-            <svg class="size-4 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gold-400 p-2 text-xs font-semibold text-brand-900 transition group-hover:bg-gold-300 sm:px-4">
+            <span class="hidden sm:inline">{{ __('lindung.promo.cta') }}</span>
+            <svg class="size-3.5 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </span>
     </a>
 @endif
